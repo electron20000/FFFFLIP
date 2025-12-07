@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Dark Replica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #202124;
+      --surface: #303134;
+      --stroke: #5f6368;
+      --text: #e8eaed;
+      --subtle: #9aa0a6;
+      --blue: #8ab4f8;
+      --button-bg: #303134;
+      --button-hover: #3c4043;
+      --ai-gradient: linear-gradient(135deg, #6f8df8, #8ab4f8);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Roboto', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { color: var(--text); text-decoration: none; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      font-size: 14px;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-right .circle {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .grid-icon {
+      width: 20px;
+      height: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 6px);
+      gap: 4px;
+    }
+
+    .grid-icon span {
+      width: 6px;
+      height: 6px;
+      background: var(--text);
+      border-radius: 50%;
+      display: block;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 28px;
+      padding: 64px 16px 48px;
+      text-align: center;
+    }
+
+    .google-logo {
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    .google-logo span:nth-child(1) { color: #8ab4f8; }
+    .google-logo span:nth-child(2) { color: #f28b82; }
+    .google-logo span:nth-child(3) { color: #fbbc04; }
+    .google-logo span:nth-child(4) { color: #8ab4f8; }
+    .google-logo span:nth-child(5) { color: #34a853; }
+    .google-logo span:nth-child(6) { color: #f28b82; }
+
+    .search-wrapper {
+      width: min(720px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: #8ab4f8;
+      box-shadow: 0 2px 6px rgba(138, 180, 248, 0.35);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    .icon.mic { fill: #8ab4f8; }
+    .icon.lens { fill: #81c995; }
+    .icon.star { fill: #f28b82; }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .ai-toggle {
+      background: var(--ai-gradient);
+      color: #0b132b;
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .buttons button {
+      background: var(--button-bg);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .buttons button:hover {
+      background: var(--button-hover);
+      border-color: #8ab4f8;
+    }
+
+    footer {
+      background: #171717;
+      border-top: 1px solid #3c4043;
+      color: var(--subtle);
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .google-logo { font-size: 64px; }
+      header { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-left">
+      <a href="#">O nas</a>
+      <a href="#">Google Store</a>
+    </div>
+    <div class="nav-right">
+      <a href="#">Gmail</a>
+      <a href="#">Grafika</a>
+      <div class="grid-icon" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="circle" aria-label="Profil">D</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="google-logo" aria-label="Google logo">
+      <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.48-5.34C15.4 5.59 13.21 3.4 10.5 3.05A6.5 6.5 0 004 13.5C4.35 16.21 6.54 18.4 9.27 18.73a6.47 6.47 0 005.34-1.48l.27.28v.79L19 21.49 21.49 19l-5.99-5zM6 10.5a4.5 4.5 0 119 0a4.5 4.5 0 01-9 0z"/>
+        </svg>
+        <input class="search-input" type="text" placeholder="" aria-label="Pole wyszukiwania">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 5H4V4h16v1zm0 7H4v-1h16v1zm0 6H4v-1h16v1z" />
+        </svg>
+        <svg class="icon mic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2z" />
+        </svg>
+        <svg class="icon lens" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7zm6.5 2.75A2.25 2.25 0 0012 12a2.25 2.25 0 002.75 2.25A2.25 2.25 0 0017 12a2.25 2.25 0 00-2.25-2.75A2.25 2.25 0 0012 12a2.25 2.25 0 00-1.5-2.25z"/>
+        </svg>
+        <svg class="icon star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l2.4 5.8L21 9.6l-4.5 4.1L17.5 21 12 17.9 6.5 21l1-7.3L3 9.6l6.6-.8L12 3z"/>
+        </svg>
+        <div class="ai-toggle" role="status">Tryb AI</div>
+      </div>
+
+      <div class="buttons">
+        <button type="button">Szukaj w Google</button>
+        <button type="button">Szczęśliwy traf</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Polska
+  </footer>
+</body>
+</html>
